@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Movimentações — StockFlow Web{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h2>Registro de Entradas e Saídas</h2>
+    <p>Controle o fluxo de mercadorias com atualização automática e validação de saldo em tempo real.</p>
+</section>
+
+<section class="card">
+    <h3>Nova Movimentação</h3>
+    <form action="{{ url_for('movimentacoes') }}" method="POST" class="form-grid">
+        <select name="produto_id" required>
+            <option value="">Selecione o produto...</option>
+            {% for p in produtos %}
+                <option value="{{ p.id }}">{{ p.sku }} — {{ p.nome }} (Saldo: {{ p.quantidade }})</option>
+            {% endfor %}
+        </select>
+        <select name="tipo" required>
+            <option value="ENTRADA">ENTRADA (Reposição / Compra)</option>
+            <option value="SAIDA">SAÍDA (Venda / Baixa)</option>
+        </select>
+        <input type="number" name="quantidade" min="1" placeholder="Quantidade" required>
+        <input type="text" name="observacao" placeholder="Observação (ex: Nota Fiscal #320)">
+        <button type="submit" class="btn-primary">Registrar Movimentação</button>
+    </form>
+</section>
+
+<section class="card">
+    <h3>Histórico Completo</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data/Hora</th>
+                <th>SKU</th>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in historico %}
+            <tr>
+                <td>#{{ m.id }}</td>
+                <td>{{ m.data_hora }}</td>
+                <td><code>{{ m.produto_sku }}</code></td>
+                <td>{{ m.produto_nome }}</td>
+                <td>
+                    <span class="badge {% if m.tipo == 'ENTRADA' %}badge-success{% else %}badge-warning{% endif %}">
+                        {{ m.tipo }}
+                    </span>
+                </td>
+                <td><strong>{{ m.quantidade }}</strong></td>
+                <td>{{ m.observacao }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="empty-state">Sem movimentações cadastradas.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
