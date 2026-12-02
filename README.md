@@ -15,7 +15,7 @@ Projeto Integrador: Programação WEB — Curso Superior de Tecnologia em Análi
 ## Como executar localmente
 
 1. Certifique-se de ter o **Python 3.10+** instalado.
-2. Clone o repositório ou extraia a pasta do projeto.
+2. Clone o repositório ou extraia a pasta do projeto no CMD.
 3. No terminal, dentro da pasta `stockflow_web`, instale as dependências:
    ```bash
    pip install -r requirements.txt
